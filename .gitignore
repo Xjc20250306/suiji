@@ -1,0 +1,32 @@
+# ============ 与系统无关 / 不上传 ============
+.claude/
+.idea/
+*.iml
+.vscode/
+docs/
+tools/
+移动终端程序设计结课论文要求.doc
+*.docx
+*.html
+
+# ============ 后端构建产物 ============
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# ============ 前端构建产物 / 机器相关 ============
+frontend/.gradle/
+frontend/build/
+frontend/app/build/
+frontend/local.properties
+frontend/.idea/
+frontend/captures/
+frontend/.cxx/
+
+# ============ 通用 ============
+*.log
+*.class
+*.tmp
+.DS_Store
+Thumbs.db

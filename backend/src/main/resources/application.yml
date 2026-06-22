@@ -1,0 +1,28 @@
+server:
+  port: 8081          # 8080 被本机其它程序(ApplicationWebServer)占用，改用 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/suiji?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: root
+    password: root            # ← 改成你的 MySQL 密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update        # 首次运行自动建表；生产请改 validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+# 大模型配置（OpenAI 兼容协议，支持 通义千问 / 豆包 等）
+llm:
+  # API Key 通过环境变量 LLM_API_KEY 注入，请勿写入此处
+  api-key: ${LLM_API_KEY:}
+  # —— 默认：通义千问（实测多类型抽取效果好）——
+  base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+  model: ${LLM_MODEL:qwen-plus}
+  # 是否强制 JSON 输出（response_format）；如换的模型不支持改为 false（靠提示词兜底）
+  json-object: ${LLM_JSON_OBJECT:true}
+  # —— 若改用豆包(火山方舟)：LLM_BASE_URL=https://ark.cn-beijing.volces.com/api/v3, LLM_MODEL=你的doubao模型ID或ep-接入点ID
